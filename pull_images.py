@@ -13,21 +13,29 @@ except IndexError:
 with open(filename) as fh:
     lines = fh.readlines()
 
-fh = open(filename.replace('.md', 'new.md'), 'w')
+# New file
+fh = open(filename.replace('.md', '_new.md'), 'w')
 
 cnt = 1
 for line in lines:
     my_search = re.search('data:image.+base64,(.+)', line)
     if my_search:
+        # Grab b64 of binary image.
         image = my_search.group(1)
-        #images.append(image)
+        # Make sure we matched the right stuff.
         #print(image[0:80])
+
+        # Create image path where we want to save images.
         image_path = 'img/image_%d.jpg' % cnt
-        #with open(image_path, 'wb') as fh:
-        #    fh.write(base64.b64decode(image))
+
+        # Create filehandle and write binary data to file.
+        with open(image_path, 'wb') as fh:
+            fh.write(base64.b64decode(image))
+
+        # Fix Markdown doc by inserting path to image.
         line = line.replace('![](data:image/*;base64,'+image, '![image_%d.jpg](%s)' % (cnt, image_path))
-        #print(replacement)
         cnt += 1
+    # Write fixed MD line back to a file.
     fh.write(line)
 
 fh.close()
