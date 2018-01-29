@@ -1,8 +1,5 @@
 # NASA CHAOS Communication System
-This project documents efforts to create a communications system that encodes information in an exactly solvable chaotic waveform. 
-* ![]()
-
-## TOC
+This project documents efforts to create a communications system that encodes information in an exactly solvable chaotic waveform.
 
 ## Installation: 
 Installation is the next section in an effective README. Tell other users how to install your project locally. Optionally, include a gif to make the process even more clear for other people.
